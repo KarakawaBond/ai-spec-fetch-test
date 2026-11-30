@@ -1,0 +1,29 @@
+{
+  "version": "7506",
+  "commands": [
+    {
+      "type": "speech",
+      "speaker": "A",
+      "language": "ja",
+      "text": "最初に基本事項を説明します。\n次に具体例を確認します。"
+    },
+    {
+      "type": "speech",
+      "speaker": "A",
+      "language": "en",
+      "text": "Next, I will explain the basic points."
+    },
+    {
+      "type": "speech",
+      "speaker": "B",
+      "language": "ja",
+      "text": "分からない点があれば質問してください。"
+    },
+    {
+      "type": "speech",
+      "speaker": "B",
+      "language": "en",
+      "text": "Please ask us if you have any questions."
+    }
+  ]
+}

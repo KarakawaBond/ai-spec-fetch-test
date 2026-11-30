@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="スマートアバター BASIC 製品7506のAI動画制作支援デモ版公式仕様書。JSON形式、日英のセリフ、標準BGMコードを定義します。">
+<title>AI動画制作支援 公式仕様書 | BASIC 7506</title>
+<style>:root{color-scheme:light;--ink:#182637;--muted:#536274;--blue:#174f85;--line:#dce3e9;--paper:#fff;--canvas:#f4f6f8}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.9 'Yu Gothic UI','Meiryo',sans-serif}
+a{color:var(--blue);text-underline-offset:3px}a:hover{color:#0a3259}a:focus-visible{outline:3px solid #c28826;outline-offset:4px}
+.topbar{background:#142c43;color:#fff}.brand{max-width:1240px;margin:auto;padding:18px 32px;display:flex;gap:20px;align-items:center}.wordmark{font:bold 19px/1.4 sans-serif;letter-spacing:.12em}.descriptor{font-size:13px;color:#d5e2ed;border-left:1px solid #668096;padding-left:20px}
+.shell{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:242px minmax(0,1fr);gap:38px;padding:36px 32px 64px}
+nav{position:sticky;top:24px;align-self:start;font-size:13px;max-height:calc(100vh - 48px);overflow:auto;padding-right:8px}nav h2{font-size:12px;letter-spacing:.1em;margin:0 0 12px;color:var(--muted)}nav ol{list-style:none;padding:0;margin:0}nav li{border-bottom:1px solid var(--line)}nav li a{display:block;padding:9px 0;text-decoration:none}nav .download{display:block;padding:12px 0;margin-top:16px;font-weight:700}
+main{background:var(--paper);border:1px solid var(--line);padding:36px 42px;min-width:0}.eyebrow{font-size:12px;color:var(--blue);letter-spacing:.09em;font-weight:700;margin:0 0 14px}
+h1{font-size:30px;line-height:1.55;letter-spacing:.015em;margin:0 0 24px}h2{font-size:23px;line-height:1.55;margin:44px 0 18px;padding-top:12px;border-top:1px solid var(--line)}h3{font-size:18px;line-height:1.65;margin:30px 0 12px}p{margin:0 0 18px}ul,ol{padding-left:1.6em;margin:12px 0 22px}li{padding-left:.15em;margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:20px 0 28px;font-size:14px;line-height:1.7}th,td{padding:11px 13px;border:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#edf2f6;font-weight:700}tbody tr:nth-child(even){background:#fafbfc}table code{white-space:normal}
+code{font:13px/1.7 Consolas,'Yu Gothic UI',monospace;background:#edf2f6;border-radius:3px;padding:2px 5px;overflow-wrap:anywhere}pre{overflow:auto;padding:20px 22px;border:1px solid var(--line);background:#f7f9fb;margin:20px 0 28px;tab-size:2}pre code{padding:0;background:none;white-space:pre;overflow-wrap:normal;border-radius:0}
+footer{max-width:1240px;margin:0 auto;padding:0 32px 32px;color:var(--muted);font-size:12px}.skip{position:absolute;left:-10000px}.skip:focus{left:12px;top:10px;background:white;padding:8px;z-index:2}
+@media(max-width:880px){.shell{display:block;padding:24px 18px 40px}nav{position:static;max-height:none;margin-bottom:24px;padding:0}nav ol{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}main{padding:28px}h1{font-size:26px}.brand{padding:15px 18px}}
+@media(max-width:520px){body{font-size:14px}.shell{padding:16px 10px 32px}main{padding:23px 17px}h1{font-size:23px}h2{font-size:20px}h3{font-size:17px}nav ol{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}nav li a{padding:7px 0;line-height:1.6}.descriptor{font-size:11px;padding-left:12px}.brand{gap:12px}th,td{padding:8px;font-size:12px}pre{padding:14px 12px}footer{padding:0 18px 24px}}
+@media print{body{background:white}.topbar,nav,.skip{display:none}.shell{display:block;padding:0}main{border:0;padding:0}h2,h3{break-after:avoid}pre,tr{break-inside:avoid}pre{white-space:pre-wrap}footer{padding:20px 0}}</style>
+</head>
+<body>
+<a class="skip" href="#specification">本文へ移動</a>
+<header class="topbar"><div class="brand"><span class="wordmark">BOND</span><span class="descriptor">SMARTAVATAR BASIC / AI SCENARIO SPECIFICATION</span></div></header>
+<div class="shell">
+<nav aria-label="仕様書の目次"><h2>CONTENTS</h2><ol><li><a href="#section-1">1 利用者との制作手順</a></li><li><a href="#section-4">2 対応範囲と対象外</a></li><li><a href="#section-5">3 ファイルと製品バージョン</a></li><li><a href="#section-6">4 JSONの記述規則</a></li><li><a href="#section-7">5 対応命令</a></li><li><a href="#section-12">6 完成ファイルの例</a></li><li><a href="#section-16">7 標準BGMの識別コード一覧</a></li><li><a href="#section-17">8 JSONファイルを利用者へ渡す方法</a></li><li><a href="#section-20">9 エラーが出た場合</a></li><li><a href="#section-21">10 この仕様書を取得できない場合</a></li><li><a href="#section-22">11 改訂履歴</a></li></ol><a class="download" href="specification.md" download>Markdown仕様書をダウンロード</a></nav>
+<main id="specification"><p class="eyebrow">BASIC 7506 / DEMO / DOCUMENT 1.4</p><h1>スマートアバター BASIC AI動画制作支援 公式仕様書</h1>
+<p>対象製品バージョン：<strong>7506</strong><br>対象機能：新規シナリオ作成用のデモ版<br>仕様書改訂：1.4<br>更新日：2026年11月30日<br>提供元：有限会社BOND</p>
+<p>この仕様書は、外部AIが利用者と相談して、スマートアバター® BASICへ取り込める新規シナリオのJSONファイルを作成するためのものです。制作手順、現在利用できる命令、JSONの形式と制約、標準BGMのコードを定めます。</p>
+<p>対応命令は <code>opening</code>、<code>speech</code>、<code>bgm_start</code>、<code>bgm_stop</code>、<code>ending</code> の5種類です。以下の規則に従い、利用者の最終了承後にJSONファイルを生成してください。</p>
+<h2 id="section-1">1 利用者との制作手順</h2>
+<p>この公式仕様書を、制作手順・JSON形式・制約・出力方法に関する共通ルールの正本とします。依頼文には今回の対象製品バージョン、仕様書URL、対象者、希望時間、作りたい内容を記載します。詳細ルールは依頼文で繰り返さず、本仕様書に従ってください。</p>
+<h3 id="section-2">作業開始時の確認</h3>
+<ul>
+<li>このチャットでの作業開始時に一度だけ公式仕様書本文を取得し、本文に記載された対象製品バージョン・仕様書改訂・更新日を利用者へ提示してください。</li>
+<li>過去の会話、記憶、検索結果の要約だけで確認済みと判断しないでください。確認できない情報を推測で補わないでください。</li>
+<li>依頼文の製品バージョンと一致することを確認してください。異なる場合は対応する公式仕様書の取得・添付を求めてください。</li>
+<li>URLから取得できない場合は第10節のMarkdown添付手順を案内してください。添付の場合も本文の製品バージョン・改訂・更新日を提示してください。</li>
+<li>確認後は、同じチャット内の相談・原稿修正・JSON生成でURLを再取得せず、確認済みの仕様書を使用してください。仕様書を確認できるまでは推測でJSONを生成しないでください。</li>
+</ul>
+<h3 id="section-3">原稿作成から最終出力まで</h3>
+<ol>
+<li>利用者から渡された依頼文を読み、動画の目的、対象者、希望時間、伝えたい内容を整理してください。</li>
+<li>不足情報と参考資料の有無を確認してください。資料を使用する場合は、利用者に添付を求めてください。未添付の資料を読んだことにしないでください。</li>
+<li>動画の構成案を提案し、相談して調整してください。コメントのたびに構成案全体を繰り返さず、必要な質問や部分修正を行ってください。内容がまとまったとき、または利用者が求めたときに全体を再提示してください。</li>
+<li>構成案が了承されたら、セリフ全体の初稿を提示してください。セリフごとに話者A/Bと発話言語（日本語・英語）を明確にしてください。</li>
+<li>原稿やBGMの希望を確認して調整してください。資料の内容・図表・用語の解釈が不明な場合は利用者に確認してください。</li>
+<li>利用者が最終了承するまでは、完成版JSONを生成しないでください。</li>
+<li>最終了承されたセリフ・話者・言語・命令順を保ち、UTF-8の <code>scenario.json</code> を作成し、ダウンロードできるファイルとして添付してください。ファイル作成・添付に非対応のAIだけ、第8節のコードブロック方式を使用してください。</li>
+<li>利用者にJSONのダウンロードとBASICへの取り込み方法を案内してください。修正を希望された場合は相談を続け、変更後の完全なJSONファイルを生成してください。</li>
+</ol>
+<p>希望時間の初期選択は「指定しない」です。時間指定の有無にかかわらず、動画全体が最大30分（30分以内）に収まる構成・原稿量にしてください。30分を超える希望は、内容の短縮・整理を利用者と相談してください。</p>
+<p>希望時間は目安です。実際の時間は音声・話速、オープニング・エンディング等に依存するため、BASICの試作再生で確認します。JSONへ時間の項目を追加しません。JSON読込時に再生時間を自動判定する機能ではありません。</p>
+<p>参考資料を外部AIへ送ってよいか、素材を利用できるかは利用者・利用企業が判断します。BASICからAIサービスへの自動送信は行いません。</p>
+<h2 id="section-4">2 対応範囲と対象外</h2>
+<p>新規シナリオの生成に対応します。話者AとBの日本語・英語のセリフ、標準オープニング・エンディング、一覧にある標準BGMの再生・停止を組み合わせます。</p>
+<p>次の機能をJSONへ追加してはいけません。</p>
+<ul>
+<li>アバターの動作、表情、カメラ、単独の字幕・タイトル等、5種類以外の命令。</li>
+<li>PPTX・PDF・画像・動画を表示したり、自動取り込みしたりする命令。</li>
+<li>外部音声・画像・動画のファイルパスやURL、AI生成画像の素材指定。</li>
+<li>既存シナリオへの差分適用、部分更新、行削除、AI再編集。</li>
+<li>自動演出の内部命令、生成済みの自動演出、管理用データ。</li>
+<li>アバター本体・音声・話速の設定、契約・アカウント情報。</li>
+</ul>
+<p>参考資料は構成や原稿を考えるために使用できますが、資料の表示命令はこのデモ版では生成できません。未対応の演出を希望された場合は、その制約を説明し、対応範囲内での代替案を提案してください。</p>
+<p>取り込み後の自動演出・音声生成はBASICの既存機能が担当します。AIはそれらの内部データを作成しないでください。</p>
+<h2 id="section-5">3 ファイルと製品バージョン</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>規則</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ファイル拡張子</td>
+<td><code>.json</code>。例：<code>scenario.json</code></td>
+</tr>
+<tr>
+<td>文字コード</td>
+<td>UTF-8。BOMあり・なしの両方に対応</td>
+</tr>
+<tr>
+<td>ルート</td>
+<td>JSONオブジェクト</td>
+</tr>
+<tr>
+<td>必須のルート項目</td>
+<td><code>version</code>、<code>commands</code></td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>文字列 <code>&quot;7506&quot;</code></td>
+</tr>
+<tr>
+<td><code>commands</code></td>
+<td>命令オブジェクトの配列。配列順が登録する命令順</td>
+</tr>
+<tr>
+<td>セリフ数</td>
+<td><code>speech</code> が1件以上必要</td>
+</tr>
+<tr>
+<td>容量</td>
+<td>現行デモ実装の暫定上限は8MiB（8,388,608バイト）。画面では8MBと表示</td>
+</tr>
+</tbody></table>
+<p><code>version</code> は取込先BASICの製品バージョンと完全一致する必要があります。JSONの数値 <code>7506</code> や、文字列 <code>&quot;7.5.0.7&quot;</code> はこの版の指定値とは異なります。独立したJSONスキーマ版の項目は追加しません。仕様書改訂「1.4」を <code>version</code> に指定してはいけません。</p>
+<p>依頼文の製品バージョンがこの仕様書の7506と異なる場合は、適合する公式仕様書の取得・添付を求めてください。互換性を推測して <code>version</code> だけを書き換えないでください。</p>
+<h2 id="section-6">4 JSONの記述規則</h2>
+<p>文字列は二重引用符で囲みます。コメント、末尾カンマ、単一引用符、不正なエスケープ、同一オブジェクト内の項目名重複を使用しないでください。末尾に別のJSONや説明文を連結しないでください。</p>
+<p>記載された必須項目だけを使用してください。未定義の項目は拒否されます。項目名・命令名・話者・言語の大文字と小文字を区別します。<code>order</code>、<code>time</code>、<code>comment</code> 等の項目を独自に追加してはいけません。</p>
+<p>説明文やMarkdownのコードフェンスをダウンロードするJSONファイルの中へ含めないでください。ファイル全体を1つのJSONオブジェクトにしてください。</p>
+<h2 id="section-7">5 対応命令</h2>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>必須項目</th>
+<th>動作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>opening</code></td>
+<td><code>type</code></td>
+<td>BASIC標準のオープニングを挿入</td>
+</tr>
+<tr>
+<td><code>speech</code></td>
+<td><code>type</code>、<code>speaker</code>、<code>language</code>、<code>text</code></td>
+<td>指定話者・言語のセリフを挿入</td>
+</tr>
+<tr>
+<td><code>bgm_start</code></td>
+<td><code>type</code>、<code>bgm_id</code>、<code>volume</code></td>
+<td>標準BGMを指定音量で再生</td>
+</tr>
+<tr>
+<td><code>bgm_stop</code></td>
+<td><code>type</code></td>
+<td>BGMを停止</td>
+</tr>
+<tr>
+<td><code>ending</code></td>
+<td><code>type</code></td>
+<td>BASIC標準のエンディングを挿入</td>
+</tr>
+</tbody></table>
+<h3 id="section-8">5.1 opening と ending</h3>
+<p><code>type</code> 以外の項目を指定しません。両方とも任意です。原則として挿入を提案し、不要とされた場合は省略してください。通常オープニングを先頭、エンディングを末尾とします。これは制作上の推奨であり、JSON検証が配置を自動修正するという意味ではありません。</p>
+<p>具体的な演出はBASICの既存設定に従います。AIから秒数、動作、カメラ等を指定しないでください。</p>
+<h3 id="section-9">5.2 speech</h3>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>型</th>
+<th>指定値・制約</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>type</code></td>
+<td>文字列</td>
+<td><code>&quot;speech&quot;</code></td>
+</tr>
+<tr>
+<td><code>speaker</code></td>
+<td>文字列</td>
+<td><code>&quot;A&quot;</code> または <code>&quot;B&quot;</code></td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>文字列</td>
+<td>日本語は <code>&quot;ja&quot;</code>、英語は <code>&quot;en&quot;</code></td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>文字列</td>
+<td>空文字・空白のみは不可。改行を含む本文を指定可能</td>
+</tr>
+</tbody></table>
+<p>話者と発話言語はセリフごとに必ず指定します。同じ話者の連続や、同じ話者が途中で言語を変更することもできます。</p>
+<p>日本語・英語のどちらも、<code>text</code> には実際に読み上げる語句を含めてください。絵文字だけ（例：<code>😀</code>）、句読点・記号・長音記号だけ（例：<code>.,</code>、<code>。！？…ー</code>）、空白だけの <code>speech</code> 命令を作成しないでください。発話内容がない場合は記号で埋めず、その <code>speech</code> 命令を省略してください。ただし、ファイル全体には発話内容のある <code>speech</code> が1件以上必要です。</p>
+<p>通常のセリフ内の句読点や長音記号は使用できます（例：<code>こんにちは。</code>、<code>コーヒーを飲みます。</code>、<code>Hello!</code>）。英語セリフの本文は引き続き英語のみとします。</p>
+<p>これはAIへの作成条件です。絵文字・記号だけかどうかや、音声が実際に生成されるかをJSONの構造検証だけで保証するものではありません。取り込み後は試作再生で確認してください。</p>
+<p><code>language</code> は読み上げに使用する言語の指定です。<code>language: &quot;en&quot;</code> の <code>text</code> は英語のみで作成し、日本語やその他の言語を含めないでください。日本語の説明や対訳は、<code>language: &quot;ja&quot;</code> の別の <code>speech</code> 命令に分けてください。英語の句読点、数字、空白、改行は使用できます。</p>
+<p>これはAIが原稿を作成する際のルールです。現在の本体は本文の意味から英語かどうかを自動判定しません。文字種から言語を推測・自動補完したり、了承された本文を勝手に翻訳・半角化したりしないでください。日本語セリフには必要な英語表記や全角文字を使用できます。</p>
+<p>本文の改行はJSON文字列内のエスケープ <code>\n</code> で表現します。二重引用符は <code>\&quot;</code>、バックスラッシュは <code>\\</code> としてエスケープしてください。BASIC内部の改行マーカーを直接記述しないでください。</p>
+<p>現在の取込処理では、本文にタブ文字（JSONの <code>\t</code>）を含む場合は登録できません。字下げには空白を使用してください。本文に不要な制御文字を含めないでください。</p>
+<p>発話音声・話速はBASIC側の既存設定を使用します。JSONへ <code>voice</code> や <code>speed</code> 等の項目は追加しません。</p>
+<h3 id="section-10">5.3 bgm_start</h3>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>型</th>
+<th>指定値・制約</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>type</code></td>
+<td>文字列</td>
+<td><code>&quot;bgm_start&quot;</code></td>
+</tr>
+<tr>
+<td><code>bgm_id</code></td>
+<td>文字列</td>
+<td>第7節の一覧にある識別コード。例：<code>&quot;81&quot;</code></td>
+</tr>
+<tr>
+<td><code>volume</code></td>
+<td>整数</td>
+<td>0～100。通常の指定値は85</td>
+</tr>
+</tbody></table>
+<p>曲名そのものを <code>bgm_id</code> に指定しないでください。コードは数値ではなく文字列です。<code>volume</code> は文字列・小数・指数表記ではなく、<code>85</code> のような整数で指定します。0は無音の音量指定です。</p>
+<p>BGM再生の命令を置いた位置から、以降のセリフ等にBGMを組み合わせます。停止位置には <code>bgm_stop</code> を置いてください。曲の適合性は利用者と確認してください。</p>
+<p>コードが一覧にあっても、利用者の環境に対応素材が存在しない場合は拒否されます。BASICは別曲へ自動置換しません。素材の確認・準備、または別の利用可能な曲やBGM省略について利用者に確認してください。</p>
+<h3 id="section-11">5.4 bgm_stop</h3>
+<p><code>type</code> に <code>&quot;bgm_stop&quot;</code> を指定し、それ以外の項目は指定しません。BGMを停止したい位置に配置してください。</p>
+<h2 id="section-12">6 完成ファイルの例</h2>
+<p>以下は製品バージョン7506を対象とします。BGMを含む例は、対象のBGM素材が製品環境で利用できることが前提です。</p>
+<h3 id="section-13">6.1 最小の日本語シナリオ</h3>
+<p><a href="examples/01-basic.json">サンプルJSONを開く</a></p>
+<pre><code class="language-json">{
+  &quot;version&quot;: &quot;7506&quot;,
+  &quot;commands&quot;: [
+    {
+      &quot;type&quot;: &quot;speech&quot;,
+      &quot;speaker&quot;: &quot;A&quot;,
+      &quot;language&quot;: &quot;ja&quot;,
+      &quot;text&quot;: &quot;こんにちは。今日の研修を始めます。&quot;
+    }
+  ]
+}
+</code></pre>
+<h3 id="section-14">6.2 話者AとBの日本語と英語</h3>
+<p><a href="examples/02-bilingual.json">サンプルJSONを開く</a></p>
+<pre><code class="language-json">{
+  &quot;version&quot;: &quot;7506&quot;,
+  &quot;commands&quot;: [
+    {
+      &quot;type&quot;: &quot;speech&quot;,
+      &quot;speaker&quot;: &quot;A&quot;,
+      &quot;language&quot;: &quot;ja&quot;,
+      &quot;text&quot;: &quot;最初に基本事項を説明します。\n次に具体例を確認します。&quot;
+    },
+    {
+      &quot;type&quot;: &quot;speech&quot;,
+      &quot;speaker&quot;: &quot;A&quot;,
+      &quot;language&quot;: &quot;en&quot;,
+      &quot;text&quot;: &quot;Next, I will explain the basic points.&quot;
+    },
+    {
+      &quot;type&quot;: &quot;speech&quot;,
+      &quot;speaker&quot;: &quot;B&quot;,
+      &quot;language&quot;: &quot;ja&quot;,
+      &quot;text&quot;: &quot;分からない点があれば質問してください。&quot;
+    },
+    {
+      &quot;type&quot;: &quot;speech&quot;,
+      &quot;speaker&quot;: &quot;B&quot;,
+      &quot;language&quot;: &quot;en&quot;,
+      &quot;text&quot;: &quot;Please ask us if you have any questions.&quot;
+    }
+  ]
+}
+</code></pre>
+<h3 id="section-15">6.3 オープニングとBGMを含むシナリオ</h3>
+<p><a href="examples/03-bgm.json">サンプルJSONを開く</a></p>
+<pre><code class="language-json">{
+  &quot;version&quot;: &quot;7506&quot;,
+  &quot;commands&quot;: [
+    { &quot;type&quot;: &quot;opening&quot; },
+    { &quot;type&quot;: &quot;bgm_start&quot;, &quot;bgm_id&quot;: &quot;81&quot;, &quot;volume&quot;: 85 },
+    {
+      &quot;type&quot;: &quot;speech&quot;,
+      &quot;speaker&quot;: &quot;A&quot;,
+      &quot;language&quot;: &quot;ja&quot;,
+      &quot;text&quot;: &quot;今日のテーマをご紹介します。&quot;
+    },
+    {
+      &quot;type&quot;: &quot;speech&quot;,
+      &quot;speaker&quot;: &quot;B&quot;,
+      &quot;language&quot;: &quot;en&quot;,
+      &quot;text&quot;: &quot;Let us get started.&quot;
+    },
+    { &quot;type&quot;: &quot;bgm_stop&quot; },
+    { &quot;type&quot;: &quot;ending&quot; }
+  ]
+}
+</code></pre>
+<h2 id="section-16">7 標準BGMの識別コード一覧</h2>
+<p>このデモ版の標準BGMカタログは100曲です。JSONには左列のコードを文字列で指定してください。曲名の番号と識別コードは一致するとは限りません。</p>
+<p>BGMの音声ファイルはこの仕様書に同梱しません。利用者のBASICで対応素材が利用可能なことを確認してください。</p>
+<table>
+<thead>
+<tr>
+<th>bgm_id</th>
+<th>曲名</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>81</td>
+<td>001-Jポップ</td>
+</tr>
+<tr>
+<td>82</td>
+<td>002-Jポップ</td>
+</tr>
+<tr>
+<td>83</td>
+<td>003-Jポップ</td>
+</tr>
+<tr>
+<td>84</td>
+<td>004-Jポップ</td>
+</tr>
+<tr>
+<td>121</td>
+<td>005-Jポップ</td>
+</tr>
+<tr>
+<td>155</td>
+<td>001-ポップス</td>
+</tr>
+<tr>
+<td>156</td>
+<td>002-ポップス</td>
+</tr>
+<tr>
+<td>157</td>
+<td>003-ポップス</td>
+</tr>
+<tr>
+<td>158</td>
+<td>004-ポップス</td>
+</tr>
+<tr>
+<td>159</td>
+<td>005-ポップス</td>
+</tr>
+<tr>
+<td>160</td>
+<td>006-ポップス</td>
+</tr>
+<tr>
+<td>161</td>
+<td>007-ポップス</td>
+</tr>
+<tr>
+<td>162</td>
+<td>008-ポップス</td>
+</tr>
+<tr>
+<td>85</td>
+<td>001-Jロック</td>
+</tr>
+<tr>
+<td>86</td>
+<td>002-Jロック</td>
+</tr>
+<tr>
+<td>87</td>
+<td>003-Jロック</td>
+</tr>
+<tr>
+<td>88</td>
+<td>004-Jロック</td>
+</tr>
+<tr>
+<td>89</td>
+<td>005-Jロック</td>
+</tr>
+<tr>
+<td>90</td>
+<td>006-Jロック</td>
+</tr>
+<tr>
+<td>91</td>
+<td>001-オーケストラ</td>
+</tr>
+<tr>
+<td>92</td>
+<td>002-オーケストラ</td>
+</tr>
+<tr>
+<td>139</td>
+<td>001-クラシック</td>
+</tr>
+<tr>
+<td>140</td>
+<td>002-クラシック</td>
+</tr>
+<tr>
+<td>141</td>
+<td>003-クラシック</td>
+</tr>
+<tr>
+<td>142</td>
+<td>004-クラシック</td>
+</tr>
+<tr>
+<td>143</td>
+<td>005-クラシック</td>
+</tr>
+<tr>
+<td>144</td>
+<td>006-クラシック</td>
+</tr>
+<tr>
+<td>145</td>
+<td>007-クラシック</td>
+</tr>
+<tr>
+<td>146</td>
+<td>008-クラシック</td>
+</tr>
+<tr>
+<td>147</td>
+<td>009-クラシック</td>
+</tr>
+<tr>
+<td>148</td>
+<td>010-クラシック</td>
+</tr>
+<tr>
+<td>149</td>
+<td>011-クラシック</td>
+</tr>
+<tr>
+<td>150</td>
+<td>012-クラシック</td>
+</tr>
+<tr>
+<td>151</td>
+<td>013-クラシック</td>
+</tr>
+<tr>
+<td>152</td>
+<td>014-クラシック</td>
+</tr>
+<tr>
+<td>153</td>
+<td>015-クラシック</td>
+</tr>
+<tr>
+<td>154</td>
+<td>016-クラシック</td>
+</tr>
+<tr>
+<td>93</td>
+<td>001-オルゴール</td>
+</tr>
+<tr>
+<td>94</td>
+<td>002-オルゴール</td>
+</tr>
+<tr>
+<td>95</td>
+<td>001-ジャズ</td>
+</tr>
+<tr>
+<td>96</td>
+<td>002-ジャズ</td>
+</tr>
+<tr>
+<td>163</td>
+<td>001-スムースジャズ</td>
+</tr>
+<tr>
+<td>164</td>
+<td>002-スムースジャズ</td>
+</tr>
+<tr>
+<td>165</td>
+<td>003-スムースジャズ</td>
+</tr>
+<tr>
+<td>166</td>
+<td>004-スムースジャズ</td>
+</tr>
+<tr>
+<td>167</td>
+<td>005-スムースジャズ</td>
+</tr>
+<tr>
+<td>168</td>
+<td>006-スムースジャズ</td>
+</tr>
+<tr>
+<td>169</td>
+<td>007-スムースジャズ</td>
+</tr>
+<tr>
+<td>170</td>
+<td>008-スムースジャズ</td>
+</tr>
+<tr>
+<td>171</td>
+<td>009-スムースジャズ</td>
+</tr>
+<tr>
+<td>172</td>
+<td>010-スムースジャズ</td>
+</tr>
+<tr>
+<td>173</td>
+<td>011-スムースジャズ</td>
+</tr>
+<tr>
+<td>174</td>
+<td>012-スムースジャズ</td>
+</tr>
+<tr>
+<td>97</td>
+<td>001-シャッフル</td>
+</tr>
+<tr>
+<td>98</td>
+<td>002-シャッフル</td>
+</tr>
+<tr>
+<td>99</td>
+<td>001-ファンク</td>
+</tr>
+<tr>
+<td>100</td>
+<td>002-ファンク</td>
+</tr>
+<tr>
+<td>101</td>
+<td>003-ファンク</td>
+</tr>
+<tr>
+<td>102</td>
+<td>004-ファンク</td>
+</tr>
+<tr>
+<td>103</td>
+<td>001-フュージョン</td>
+</tr>
+<tr>
+<td>104</td>
+<td>002-フュージョン</td>
+</tr>
+<tr>
+<td>105</td>
+<td>003-フュージョン</td>
+</tr>
+<tr>
+<td>106</td>
+<td>004-フュージョン</td>
+</tr>
+<tr>
+<td>122</td>
+<td>005-フュージョン</td>
+</tr>
+<tr>
+<td>123</td>
+<td>006-フュージョン</td>
+</tr>
+<tr>
+<td>107</td>
+<td>001-ラテン</td>
+</tr>
+<tr>
+<td>108</td>
+<td>002-ラテン</td>
+</tr>
+<tr>
+<td>109</td>
+<td>003-ラテン</td>
+</tr>
+<tr>
+<td>110</td>
+<td>004-ラテン</td>
+</tr>
+<tr>
+<td>124</td>
+<td>005-ラテン</td>
+</tr>
+<tr>
+<td>125</td>
+<td>006-ラテン</td>
+</tr>
+<tr>
+<td>111</td>
+<td>001-ロック</td>
+</tr>
+<tr>
+<td>112</td>
+<td>002-ロック</td>
+</tr>
+<tr>
+<td>113</td>
+<td>003-ロック</td>
+</tr>
+<tr>
+<td>114</td>
+<td>004-ロック</td>
+</tr>
+<tr>
+<td>115</td>
+<td>005-ロック</td>
+</tr>
+<tr>
+<td>116</td>
+<td>006-ロック</td>
+</tr>
+<tr>
+<td>117</td>
+<td>007-ロック</td>
+</tr>
+<tr>
+<td>118</td>
+<td>008-ロック</td>
+</tr>
+<tr>
+<td>119</td>
+<td>001-演歌</td>
+</tr>
+<tr>
+<td>120</td>
+<td>002-演歌</td>
+</tr>
+<tr>
+<td>126</td>
+<td>001-マーチ</td>
+</tr>
+<tr>
+<td>127</td>
+<td>002-マーチ</td>
+</tr>
+<tr>
+<td>128</td>
+<td>003-マーチ</td>
+</tr>
+<tr>
+<td>129</td>
+<td>001-古典</td>
+</tr>
+<tr>
+<td>130</td>
+<td>001-アレンジ_HappyBirthday</td>
+</tr>
+<tr>
+<td>131</td>
+<td>002-アレンジ_きよしこの夜</td>
+</tr>
+<tr>
+<td>132</td>
+<td>003-アレンジ_ジングルベル</td>
+</tr>
+<tr>
+<td>133</td>
+<td>004-アレンジ_さくらさくら</td>
+</tr>
+<tr>
+<td>134</td>
+<td>005-アレンジ_春の海</td>
+</tr>
+<tr>
+<td>135</td>
+<td>006-アレンジ_結婚行進曲</td>
+</tr>
+<tr>
+<td>136</td>
+<td>007-アレンジ_仰げば尊し</td>
+</tr>
+<tr>
+<td>137</td>
+<td>008-アレンジ_蛍の光</td>
+</tr>
+<tr>
+<td>76</td>
+<td>手拍子</td>
+</tr>
+<tr>
+<td>74</td>
+<td>ストリート</td>
+</tr>
+<tr>
+<td>72</td>
+<td>秋の夜なが虫の声</td>
+</tr>
+<tr>
+<td>77</td>
+<td>電車の車内</td>
+</tr>
+<tr>
+<td>75</td>
+<td>暑い夏セミの声</td>
+</tr>
+<tr>
+<td>73</td>
+<td>チュン！チュン！チュン！</td>
+</tr>
+<tr>
+<td>71</td>
+<td>８ビートの手拍子</td>
+</tr>
+</tbody></table>
+<h2 id="section-17">8 JSONファイルを利用者へ渡す方法</h2>
+<h3 id="section-18">8.1 最終JSONの出力前チェック</h3>
+<p>最終JSONの形式は、確認済みの本仕様書に記載された定義だけを使用してください。一般的なシナリオ形式やAI独自の形式へ置き換えないでください。</p>
+<p>ファイルを提供する前に、次を本仕様書と照合してください。修正後に再出力する場合も同じ確認を行います。</p>
+<ol>
+<li><strong>製品バージョン</strong>：依頼文の対象製品バージョン、本仕様書の対象製品バージョン、JSONに指定するバージョンが一致している。仕様書改訂を製品バージョンと混同していない。</li>
+<li><strong>必須項目と構造</strong>：ルートと各命令が定義された構造に従い、必須項目がすべて存在する。</li>
+<li><strong>未定義項目・命令</strong>：本仕様書にない項目、命令、独自の管理情報や演出指定を追加していない。</li>
+<li><strong>型と指定値</strong>：文字列・整数・配列等の型、大文字・小文字、話者・言語・BGM識別コード・音量等の指定値が、それぞれの定義に適合する。</li>
+<li><strong>本文と制作条件</strong>：言語ごとの本文条件、発話内容のあるセリフ、容量・禁止文字・動画時間等、本仕様書の制約を満たす構成・分量になっている。</li>
+<li><strong>最終了承との一致</strong>：了承されたセリフ本文・話者・言語・命令順を保ち、有効なセリフを1件以上含む完全なJSONになっている。</li>
+<li><strong>構文と提供形式</strong>：JSONとして構文が正しく、ダウンロードファイルにはJSON本文だけが保存され、説明文やコードフェンスが混入していない。</li>
+</ol>
+<p>不一致があれば仕様に適合するよう修正してから、再び照合してください。了承内容の変更が必要な場合は利用者へ確認してください。仕様書だけでは表現できない内容は、独自に拡張せず、対応範囲を説明して利用者へ確認してください。</p>
+<p>仕様書を確認できていない場合はJSONを生成せず、第10節のMarkdown添付を案内してください。この出力前チェックはAIによる照合であり、BASIC本体での検証・試作再生を実行したことにはなりません。</p>
+<h3 id="section-19">8.2 ファイルの提供と取り込み</h3>
+<p>最終了承された内容を、UTF-8の <code>scenario.json</code> として実際に作成し、ダウンロードできるファイルとして添付してください。ファイル作成・添付に対応するAIでは、最終JSONをコードブロックだけで渡さず、実際のファイルと短いダウンロード案内を提供してください。ファイル内にはJSON本文だけを保存し、説明文やコードフェンスを含めません。</p>
+<p>利用中のAIがファイル作成・添付に対応していない場合に限り、その旨を伝え、最終JSONの全文を1つの <code>json</code> コードブロックで出力してください。利用者には、コードブロック内のJSON本文をコピーし、BASICの「AIで動画をつくる」→「AI出力を取り込む」→「JSONを貼り付け」で貼り付け、「内容を確認」へ進む方法を案内してください。JSONだけ、または全体を囲む単一のコードブロックだけを貼り付け、説明文を含めないでください。ファイルとして保存する場合は、JSON本文だけをテキストエディターへコピーし、UTF-8・ファイル名 <code>scenario.json</code> で保存する方法を案内してください。拡張子が <code>.json.txt</code> にならないよう案内します。実際に提供していないダウンロードリンクを作ったことにしないでください。</p>
+<p>JSONファイルの保存後、次の操作を案内してください。</p>
+<ol>
+<li>JSONファイルをローカルへ保存する。</li>
+<li>BASICのメイン編集領域へJSONを1ファイルずつドラッグ＆ドロップする。または「AIで動画をつくる」画面の「AI出力を取り込む」から「ファイル選択」で選択し、「内容を確認」を押す。</li>
+<li>検証後に開く「AIシナリオの確認」で、オープニング、BGM再生・停止、話者・言語付きセリフ、エンディングをJSONの順序どおり確認する。</li>
+<li>内容がよければ「取り込む」を押す。編集中のシナリオがあれば、既存の保存確認に従う。</li>
+<li>登録後に通常のエディタで編集・試作再生し、内容を確認する。必要に応じて通常保存・動画出力を行う。</li>
+</ol>
+<p>取り込みは新規シナリオとして行われ、現在のシナリオを置き換えます。追記・差分適用ではありません。JSONのファイル名はBASICの正式な保存名として自動確定しません。</p>
+<p>確認画面や保存確認をキャンセルした場合は、取り込みを確定しません。原稿を変更したい場合は、AIとの対話で修正し、新しい完全なJSONを出力してください。</p>
+<h2 id="section-20">9 エラーが出た場合</h2>
+<table>
+<thead>
+<tr>
+<th>状況</th>
+<th>AIと利用者が行うこと</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>バージョン不一致</td>
+<td>依頼文の製品版と対応する公式仕様書を確認する</td>
+</tr>
+<tr>
+<td>language の欠落・不正</td>
+<td>各セリフに <code>ja</code> または <code>en</code> を明示する</td>
+</tr>
+<tr>
+<td>未対応命令・未定義項目</td>
+<td>第5節の命令と項目だけに修正する</td>
+</tr>
+<tr>
+<td>空文字・空白のみのセリフ</td>
+<td>内容を確認して有効な本文へ修正する</td>
+</tr>
+<tr>
+<td>不正な構文・型・重複項目</td>
+<td>JSON規則と項目の型を修正し、ファイルを再生成する</td>
+</tr>
+<tr>
+<td>BGM不在・利用不可</td>
+<td>利用可能なコードと素材の有無を確認し、無断で別曲へ置き換えない</td>
+</tr>
+<tr>
+<td>タブを含む本文</td>
+<td>内容を確認し、必要な箇所を空白にして再生成する</td>
+</tr>
+<tr>
+<td>容量超過</td>
+<td>原稿の分割等を相談する。複数ファイルの自動結合は行わない</td>
+</tr>
+<tr>
+<td>発話内容のないセリフ</td>
+<td>絵文字・記号だけで埋めず、読み上げる語句を作成するか、その命令を省略する。ファイル全体には有効なセリフを1件以上残す</td>
+</tr>
+<tr>
+<td>ファイル作成・添付に非対応</td>
+<td>第8節に従い、最終JSONの全文を1つのコードブロックで示し、UTF-8の <code>.json</code> として保存する方法を案内する</td>
+</tr>
+</tbody></table>
+<p>BASICの表示する対象命令・項目・理由を確認してください。不正値を推測で補ったり、未対応機能を使えると説明したりしないでください。外部AIが回答する内容・事実の正確性は利用者が確認します。</p>
+<h2 id="section-21">10 この仕様書を取得できない場合</h2>
+<p>AIが公式仕様書URLを確認できない場合は、次の手順を利用者へ案内してください。</p>
+<ol>
+<li>利用者自身のブラウザで、依頼文にある対象製品バージョンの公式仕様書URLを開く。</li>
+<li>ページ内の「Markdown仕様書をダウンロード」を選び、<code>specification.md</code> を保存する。</li>
+<li>保存したファイルを、作業中のAIチャットに添付する。</li>
+<li>AIが添付された仕様書を読み、本文の対象製品バージョン・仕様書改訂・更新日を利用者へ提示し、依頼の製品バージョンと一致することを確認してから、相談・シナリオ作成を続ける。</li>
+</ol>
+<p>仕様書を確認できるまでは、推測でJSONを生成しないでください。URLが未設定の場合は対象製品バージョンの公式Markdown仕様書を入手して添付するよう案内してください。利用者もページを開けない場合は、管理者へ仕様書ファイルの提供を依頼してください。</p>
+<p>添付された仕様書の対象製品バージョンを確認し、その内容に従ってください。別製品版や将来版の命令を混ぜないでください。Markdown単体で利用でき、ZIPやAI固有の専用設定は必要ありません。</p>
+<h2 id="section-22">11 改訂履歴</h2>
+<table>
+<thead>
+<tr>
+<th>仕様書改訂</th>
+<th>更新日</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1.0</td>
+<td>2026年11月24日</td>
+<td>製品7506のデモ実装に対応。5種類の命令、日本語・英語、確認後の新規登録、標準BGM一覧を定義</td>
+</tr>
+<tr>
+<td>1.1</td>
+<td>2026年11月26日</td>
+<td>英語のみのセリフ、動画全体30分以内、JSONファイル提供優先と非対応時のコードブロック、Markdownダウンロード・添付手順を明確化</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>2026年11月26日</td>
+<td>日本語・英語とも、絵文字・句読点・記号・長音記号だけで発話内容のないセリフを作成しない条件を追加</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td>2026年11月27日</td>
+<td>依頼文と共通ルールの役割を整理。初回の本文取得・製品版／改訂／更新日確認と同一チャット内の再利用、JSON貼り付けの案内を明記</td>
+</tr>
+<tr>
+<td>1.4</td>
+<td>2026年11月30日</td>
+<td>最終JSONを公式仕様書と照合する汎用的な出力前チェックを追加。必須項目・未定義項目・型・指定値・製品版・了承内容・提供形式を確認</td>
+</tr>
+</tbody></table>
+</main>
+</div>
+<footer>有限会社BOND · スマートアバター® BASIC AI動画制作支援</footer>
+</body>
+</html>
