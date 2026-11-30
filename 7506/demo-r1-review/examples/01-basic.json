@@ -1,0 +1,11 @@
+{
+  "version": "7506",
+  "commands": [
+    {
+      "type": "speech",
+      "speaker": "A",
+      "language": "ja",
+      "text": "こんにちは。今日の研修を始めます。"
+    }
+  ]
+}
