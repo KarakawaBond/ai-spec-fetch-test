@@ -1,0 +1,31 @@
+{
+  "version": "7506",
+  "commands": [
+    {
+      "type": "opening"
+    },
+    {
+      "type": "bgm_start",
+      "bgm_id": "81",
+      "volume": 85
+    },
+    {
+      "type": "speech",
+      "speaker": "A",
+      "language": "ja",
+      "text": "今日のテーマをご紹介します。"
+    },
+    {
+      "type": "speech",
+      "speaker": "B",
+      "language": "en",
+      "text": "Let us get started."
+    },
+    {
+      "type": "bgm_stop"
+    },
+    {
+      "type": "ending"
+    }
+  ]
+}
